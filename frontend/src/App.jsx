@@ -325,7 +325,7 @@ export default function App() {
   const [dataVersion, setDataVersion] = useState(0);
   const [viewLoadedAt, setViewLoadedAt] = useState({});
   const [viewRefresh, setViewRefresh] = useState({});
-  const [loginForm, setLoginForm] = useState({ email: 'demo@example.com', password: 'demo-password' });
+  const [loginForm, setLoginForm] = useState({ email: '', password: '' });
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [authStatus, setAuthStatus] = useState({ type: '', message: '' });
 
@@ -3899,7 +3899,7 @@ export default function App() {
               </>
             ) : (
               <section className="panel wide">
-                <div className="kpi-list"><div className="kpi-card"><div className="kpi-label">👤 Current User</div><div className="kpi-value" style={{ fontSize: 18 }}>{localStorage.getItem('nexus_email') || 'demo@example.com'}</div><div className="kpi-sub">Role: {role}</div></div></div>
+                <div className="kpi-list"><div className="kpi-card"><div className="kpi-label">👤 Current User</div><div className="kpi-value" style={{ fontSize: 18 }}>{localStorage.getItem('nexus_email') || '—'}</div><div className="kpi-sub">Role: {role}</div></div></div>
                 <div className="insight" style={{ marginTop: 16 }}>🔒 Contact an Admin to request elevated access or manage the workspace directory.</div>
               </section>
             )}
@@ -3979,7 +3979,7 @@ export default function App() {
             <section className="panel wide">
               <div className="panel-head"><div><div className="panel-eyebrow">ACCOUNT</div><h2>Current Session</h2></div></div>
               <div className="metric-grid">
-                <div className="metric-box"><span>🧑 Email</span><strong>{localStorage.getItem('nexus_email') || 'demo@example.com'}</strong></div>
+                <div className="metric-box"><span>🧑 Email</span><strong>{localStorage.getItem('nexus_email') || '—'}</strong></div>
                 <div className="metric-box"><span>🎖️ Role</span><strong style={{ color: '#a78bfa' }}>{role}</strong></div>
                 <div className="metric-box"><span>🪙 Token Status</span><strong style={{ color: token ? '#00c2a8' : '#ff2d55' }}>{token ? 'Valid · Present' : 'Missing'}</strong></div>
                 <div className="metric-box"><span>🚪 Sign Out</span><strong style={{ cursor: 'pointer', color: '#ff6b35' }} onClick={logout}>Click here</strong></div>
@@ -4126,12 +4126,6 @@ export default function App() {
               </button>
             </form>
 
-          <div className="login-hint" style={{ marginTop: 22 }}>
-            <strong>Demo Admin:</strong> demo@example.com · demo-password
-            <div style={{ marginTop: 4, fontSize: '0.75rem', color: 'var(--muted)' }}>
-              💾 Accounts save to SQL; passwords are protected with salted scrypt hashing.
-            </div>
-          </div>
         </div>
       </div>
     );
