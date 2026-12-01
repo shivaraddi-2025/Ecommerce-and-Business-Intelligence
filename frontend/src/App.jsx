@@ -4674,8 +4674,6 @@ export default function App() {
           </div>
         )}
 
-      </main>
-
       <footer className="app-footer">
         <span>Application by <strong>Shivaraddi</strong></span>
         <span className="app-footer-dot">·</span>
@@ -4683,6 +4681,7 @@ export default function App() {
         <span className="app-footer-dot">·</span>
         <span>© {new Date().getFullYear()}</span>
       </footer>
+      </main>
 
     </div>
   );
