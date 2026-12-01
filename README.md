@@ -57,7 +57,7 @@ The deployment files in the project root configure Render for the FastAPI API an
 1. Push this `my project` folder as the Git repository root. The active dataset at `data/raw/ecommerce_sales_raw.csv.csv` is allowed by `.gitignore` so Render can load it. Confirm it contains no data you do not want in that repository.
 2. In Render, create a **Blueprint** from the repository and use `render.yaml`. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` when prompted; these become the production admin login. The built-in demo account is disabled in production.
 3. In Netlify, import the same repository. It will use `netlify.toml` to build the frontend.
-4. After the Render service is live, copy its URL (for example, `https://nexus-commerce-api.onrender.com`). In Netlify, add the environment variable `VITE_API_BASE_URL` with that URL **without a trailing slash**, then redeploy the site.
+4. `netlify.toml` sets `VITE_API_BASE_URL` to the Render service URL without a trailing slash. If you use a different Render URL, update that value and redeploy the Netlify site.
 5. Test the API at `https://<your-render-service>.onrender.com/api/health` and open the Netlify site to sign in.
 
 The Render free service uses an ephemeral filesystem. User accounts and uploaded/replaced datasets are currently stored on that filesystem and may be lost when the service restarts or redeploys. Use persistent storage/database configuration before relying on production data.
