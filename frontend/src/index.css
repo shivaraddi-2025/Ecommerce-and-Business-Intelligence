@@ -258,7 +258,7 @@ button { cursor: pointer; border: 0; background: transparent; }
   padding-top: 14px;
   border-top: 1px solid var(--panel-border);
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   text-align: center;
 }
 
@@ -2921,7 +2921,7 @@ table {
   border-top: 1px solid var(--panel-border);
   background: var(--bg-1);
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.01em;
   flex-shrink: 0;
 }
