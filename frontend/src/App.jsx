@@ -4680,11 +4680,11 @@ export default function App() {
       </main>
 
       <footer className="app-footer">
-        <span>Built by <strong>Shivaraddi</strong></span>
+        <span>Application by <strong>Shivaraddi</strong></span>
         <span className="app-footer-dot">·</span>
         <span>Nexus Commerce Intelligence</span>
         <span className="app-footer-dot">·</span>
-        <span>{new Date().getFullYear()}</span>
+        <span>© {new Date().getFullYear()}</span>
       </footer>
 
     </div>
