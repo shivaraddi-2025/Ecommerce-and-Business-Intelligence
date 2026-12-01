@@ -253,6 +253,20 @@ button { cursor: pointer; border: 0; background: transparent; }
   font-size: 14.5px;
 }
 
+.login-credit {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--panel-border);
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.login-credit strong {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
 .login-panel form {
   display: flex;
   flex-direction: column;

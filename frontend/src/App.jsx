@@ -4126,6 +4126,9 @@ export default function App() {
               </button>
             </form>
 
+          <div className="login-credit">
+            Application by <strong>Shivaraddi</strong> · © {new Date().getFullYear()}
+          </div>
         </div>
       </div>
     );
