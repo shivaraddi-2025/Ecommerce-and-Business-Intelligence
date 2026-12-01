@@ -356,6 +356,29 @@ def test_demo_user_can_login() -> None:
     assert payload["access_token"].startswith("eyJ")
 
 
+def test_demo_user_cannot_login_in_production(monkeypatch) -> None:
+    monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.setenv("ADMIN_EMAIL", "production-admin@example.com")
+    monkeypatch.setenv("ADMIN_PASSWORD", "production-admin-password")
+    main.seed_default_users()
+
+    admin_response = client.post(
+        "/api/auth/login",
+        json={
+            "email": "production-admin@example.com",
+            "password": "production-admin-password",
+        },
+    )
+    assert admin_response.status_code == 200
+    assert admin_response.json()["role"] == "Admin"
+
+    response = client.post(
+        "/api/auth/login",
+        json={"email": "demo@example.com", "password": "demo-password"},
+    )
+    assert response.status_code == 401
+
+
 def test_admin_can_invite_user_who_can_sign_in() -> None:
     admin_token = main.token_for("invite-admin@example.com", "Admin")
     email = "new-invite@example.com"

@@ -354,16 +354,29 @@ def verify_password(password: str, encoded: str) -> bool:
 
 
 def seed_default_users() -> None:
+    is_production = os.getenv("APP_ENV", "").lower() == "production"
     with get_session() as session:
-        admin_email = os.getenv("ADMIN_EMAIL", "demo@example.com").strip().lower()
-        admin_password = os.getenv("ADMIN_PASSWORD", "demo-password")
+        admin_email = os.getenv(
+            "ADMIN_EMAIL",
+            "" if is_production else "demo@example.com",
+        ).strip().lower()
+        admin_password = os.getenv(
+            "ADMIN_PASSWORD",
+            "" if is_production else "demo-password",
+        )
         admin_role = "Admin"
-        if not get_user_by_email(session, admin_email):
+        if (
+            admin_email
+            and admin_password
+            and admin_email != "demo@example.com"
+            and not get_user_by_email(session, admin_email)
+        ):
             create_user(session, admin_email, hash_password(admin_password), admin_role)
-        demo_email = "demo@example.com"
-        demo_password = "demo-password"
-        if admin_email != demo_email and not get_user_by_email(session, demo_email):
-            create_user(session, demo_email, hash_password(demo_password), "Admin")
+        if not is_production:
+            demo_email = "demo@example.com"
+            demo_password = "demo-password"
+            if admin_email != demo_email and not get_user_by_email(session, demo_email):
+                create_user(session, demo_email, hash_password(demo_password), "Admin")
 
 
 try:
@@ -663,6 +676,9 @@ def register(request: RegisterRequest, session: Session = Depends(get_db_session
 @app.post("/api/auth/login")
 def login(request: LoginRequest, session: Session = Depends(get_db_session)) -> dict[str, str]:
     email = request.email.strip().lower()
+    is_production = os.getenv("APP_ENV", "").lower() == "production"
+    if is_production and email == "demo@example.com":
+        raise HTTPException(status_code=401, detail="Invalid email or password")
     user = get_user_by_email(session, email)
     is_valid = False
     if user and verify_password(request.password, user.password):
